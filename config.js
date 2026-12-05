@@ -1,6 +1,4 @@
-/* Conexión con el Centro de Control.
-   Copia aquí los 2 datos que aparecen en Centro de Control → Tienda y página web → Publicar en la web.
-   Mientras estén vacíos, la página usa el archivo catalogo.json de esta misma carpeta. */
+https://www.cncmanufacturingmx.com/* y https://cdisenolabventas-coder.github.io/*, y a la API Google Drive API.
 window.CNC_WEB = {
   fileId: '',
   apiKey: ''
