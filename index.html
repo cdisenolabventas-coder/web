@@ -150,6 +150,8 @@ const LOGO_ISO = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="8 8 104 104" 
 const FRANJAS = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" aria-hidden="true"><g stroke="#D9C9B2" stroke-width="12" stroke-linecap="round" fill="none"><line x1="24" y1="6" x2="114" y2="96"/><line x1="54" y1="6" x2="114" y2="66"/><line x1="86" y1="6" x2="114" y2="34"/></g></svg>`;
 /* Contacto público: WhatsApp del agente de ventas. Los pedidos del carrito y las citas van a WA_TALLER,
    porque se importan a mano en el Centro de Control (#PEDIDO-WEB / #CITA-WEB). */
+/* Días sin citas cada año (MM-DD). Deben coincidir con los del agente de WhatsApp. */
+const DIAS_CERRADOS = ['01-01', '02-05', '05-01', '12-24', '12-25', '12-31'];
 const CONTACTO = { whatsapp:'525658189705', telefono:'+52 56 5818 9705' }, WA_TALLER = '523331573952';
 const DEF = { empresa:{ nombre:'CNC Manufacturing', ...CONTACTO, web:'cncmanufacturingmx.com', instagram:'@cncmanufacturingmx', direccion:'Libertad 1597, Col. Agua Blanca Sur, C.P. 45235, Zapopan, Jal.', lema:'Hecho en México · Desde 2014' },
   pagina:{ heroTitulo:'Diseñamos y fabricamos piezas en madera, MDF y acrílico', heroTexto:'Corte y grabado láser, router CNC, carpintería e impresión 3D en Zapopan, Jalisco. Desde una pieza hasta series para tu empresa.', servicios:[], tiendaAviso:'Los pedidos se confirman por WhatsApp.', entregaOpciones:['Recoger en el taller (Zapopan)', 'Envío a domicilio (se cotiza)'] },
@@ -257,7 +259,7 @@ P.citas = () => {
 };
 function slotsFor(k, dur, minTs) {
   const H = D.citas.horario; const d = new Date(+k.slice(0, 4), +k.slice(5, 7) - 1, +k.slice(8, 10)); const dow = d.getDay();
-  if (!(H.dias || []).includes(dow)) return [];
+  if (!(H.dias || []).includes(dow) || DIAS_CERRADOS.includes(k.slice(5))) return [];
   const ini = toMin(H.desde), fin = toMin(dow === 6 ? (H.sabadoHasta || H.hasta) : H.hasta), step = H.intervalo || 30;
   const busy = ((D.citas.ocupados || {})[k] || []).map(([a, b]) => [toMin(a), toMin(b)]); const out = [];
   for (let m = ini; m + dur <= fin; m += step) { const ts = new Date(d.getFullYear(), d.getMonth(), d.getDate(), Math.floor(m / 60), m % 60).getTime(); if (ts < minTs) continue; if (!busy.some(([a, b]) => m < b && m + dur > a)) out.push(toHM(m)); }
